@@ -17,10 +17,10 @@ export async function generateWithFlux(
     const editPrompt = `Medical-grade cosmetic procedure simulation. Apply ONLY the following procedure to its specific target area: ${prompt}. CRITICAL CONSTRAINTS: Do NOT modify ANY area outside the procedure zone. Do NOT change skin tone, brightness, texture, or glossiness anywhere. Do NOT whiten, smooth, or add glow to skin. Do NOT reshape or enhance facial features unless explicitly targeted. Do NOT apply any global color grading or beautification. Preserve exact original lighting, shadows, background, hair, skin imperfections, and all non-target details pixel-for-pixel. Photorealistic, clinically accurate result only.`;
 
     const output = await replicate.run(
-        "black-forest-labs/flux-2-pro-edit",
+        "black-forest-labs/flux-2-pro",
         {
             input: {
-                image: imageBase64,
+                input_images: [imageBase64],
                 prompt: editPrompt,
                 guidance: 30,
                 output_format: "jpg",
